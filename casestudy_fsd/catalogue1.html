@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>Book Catalogue</h2>
+
+<table border="1">
+<tr><th>Cover</th><th>Title</th><th>Author</th><th>Publisher</th><th>Price</th><th>Action</th></tr>
+
+<tr>
+  <td><img src="sm.jpg" width="60"></td>
+  <td>Strength of Materials</td>
+  <td>R. K. Bansal</td>
+  <td>Laxmi Publications</td>
+  <td>$58</td>
+  <td><button onclick="addToCart('CIVIL','Strength of Materials',58)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="survey.jpg" width="60"></td>
+  <td>Surveying</td>
+  <td>S. K. Duggal</td>
+  <td>McGraw Hill</td>
+  <td>$45</td>
+  <td><button onclick="addToCart('CIVIL','Surveying',45)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="fm.jpg" width="60"></td>
+  <td>Fluid Mechanics</td>
+  <td>Hydraulic Expert</td>
+  <td>Tech Publications</td>
+  <td>$65</td>
+  <td><button onclick="addToCart('CIVIL','Fluid Mechanics',65)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="xml.jpg" width="60"></td>
+  <td>XML Bible</td>
+  <td>Winston</td>
+  <td>Wiley</td>
+  <td>$40.5</td>
+  <td><button onclick="addToCart('ECE','XML Bible',40.5)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="java.jpg" width="60"></td>
+  <td>Java 2</td>
+  <td>Watson</td>
+  <td>BPB Publications</td>
+  <td>$35.5</td>
+  <td><button onclick="addToCart('ECE','Java 2',35.5)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="html.jpg" width="60"></td>
+  <td>HTML in 24 Hours</td>
+  <td>Sam Peter</td>
+  <td>Sam Publications</td>
+  <td>$50</td>
+  <td><button onclick="addToCart('CSE','HTML in 24 Hours',50)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="ai.jpg" width="60"></td>
+  <td>Artificial Intelligence</td>
+  <td>S. Russell</td>
+  <td>Princeton Hall</td>
+  <td>$63</td>
+  <td><button onclick="addToCart('CSE','Artificial Intelligence',63)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="dsp.jpg" width="60"></td>
+  <td>Digital Signal Processing</td>
+  <td>Proakis</td>
+  <td>McGraw Hill</td>
+  <td>$70</td>
+  <td><button onclick="addToCart('ECE','Digital Signal Processing',70)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="vlsi.jpg" width="60"></td>
+  <td>VLSI Design</td>
+  <td>Pucknell</td>
+  <td>PHI</td>
+  <td>$55</td>
+  <td><button onclick="addToCart('ECE','VLSI Design',55)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="ps.jpg" width="60"></td>
+  <td>Power Systems</td>
+  <td>V. K. Mehta</td>
+  <td>S. Chand</td>
+  <td>$48</td>
+  <td><button onclick="addToCart('EEE','Power Systems',48)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="ae.jpg" width="60"></td>
+  <td>Analog Electronics</td>
+  <td>Boylestad</td>
+  <td>Pearson</td>
+  <td>$52</td>
+  <td><button onclick="addToCart('EEE','Analog Electronics',52)">Add to Cart</button></td>
+</tr>
+
+<tr>
+  <td><img src="em.jpg" width="60"></td>
+  <td>Electrical Machines</td>
+  <td>B. L. Theraja</td>
+  <td>Nirali Publishers</td>
+  <td>$60</td>
+  <td><button onclick="addToCart('EEE','Electrical Machines',60)">Add to Cart</button></td>
+</tr>
+
+</table>
+
+<script>
+function addToCart(branch, book, price) {
+
+    // Read previous cart
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Check if already exists
+    let item = cart.find(x => x.book === book);
+
+    if (item) {
+        item.qty++;
+        item.amount = item.qty * item.price;
+    } else {
+        cart.push({
+            branch: branch,
+            book: book,
+            price: price,
+            qty: 1,
+            amount: price
+        });
+    }
+
+    // Save again
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(book + " added to cart!");
+}
+</script>
+
+</body>
+</html>

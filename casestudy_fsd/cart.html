@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart Page</title>
+    <style>
+        table {
+            width: 60%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid black;
+        }
+        .btn {
+            padding: 8px 15px;
+            background: green;
+            color: rgb(98, 204, 216);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background: darkgreen;
+        }
+        .remove-btn {
+            background: red;
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .remove-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+    <h2>Cart Details</h2>
+    <br><br>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Branch</th>
+                <th>Book</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="cart-body"></tbody>
+        <tfoot>
+            <tr>
+                <td colspan="5"><b>Total</b></td>
+                <td id="totalBill">$0</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <script>
+        // Load cart from localStorage on page load
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        function addToCart(branch, book, price) {
+            let item = cart.find(x => x.book === book);
+            
+            if (item) {
+                item.qty++;
+                item.amount = item.qty * item.price;
+            } else {
+                cart.push({
+                    branch: branch,
+                    book: book,
+                    price: price,
+                    qty: 1,
+                    amount: price
+                });
+            }
+            saveCart();
+            updateCart();
+        }
+
+        function removeFromCart(book) {
+            cart = cart.filter(x => x.book !== book);
+            saveCart();
+            updateCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function updateCart() {
+            let body = document.getElementById("cart-body");
+            body.innerHTML = "";
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.amount;
+                body.innerHTML += `
+                    <tr>
+                        <td>${item.branch}</td>
+                        <td>${item.book}</td>
+                        <td>$${item.price.toFixed(2)}</td>
+                        <td>${item.qty}</td>
+                        <td>$${item.amount.toFixed(2)}</td>
+                        <td><button class="btn remove-btn" onclick="removeFromCart('${item.book}')">Remove</button></td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("totalBill").innerText = "$" + total.toFixed(2);
+        }
+
+        // Initialize cart display on page load
+        updateCart();
+    </script>
+</body>
+</html>

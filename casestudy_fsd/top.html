@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Top Frame</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'LucidaHandwriting';
+        }
+
+        /* Whole header box */
+        .header {
+            background-color: #93d1ce;
+            padding: 10px 20px;
+        }
+
+        /* First row: Logo (left) + Title (center) */
+        .top-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;   /* Title in the center */
+            position: relative;        /* allows logo left */
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            position: absolute;
+            left: 0;                   /* Logo stays left */
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        /* Second row: buttons start left & end right */
+        nav {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between; /* buttons spread to left and right */
+            width: 100%;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 18px;
+            color: #0a0f3c;
+            font-weight: bold;
+            padding: 0 10px;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+
+        <!-- Row 1: Logo Left + Title Center -->
+        <div class="top-row">
+            <img src="logo.png" class="logo" alt="Logo">
+            <h1><i><b>TechBooks Hub</b></i></h1>
+        </div>
+
+        <!-- Row 2: Buttons spread from left to right -->
+        <nav>
+            <a href="right.html" target="rightFrame">Home</a>
+            <a href="login.html" target="rightFrame">Login</a>
+            <a href="register.html" target="rightFrame">Registration</a>
+            <a href="catalogue1.html" target="rightFrame">Catalogue</a>
+            <a href="cart.html" target="rightFrame">Cart</a>
+            <a href="about.html" target="rightFrame">About Us</a>
+        </nav>
+    </div>
+</body>
+</html>
